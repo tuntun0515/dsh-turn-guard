@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Turn guard",
+    "description": "Prevents avoidable turn failures when using any model route. Transient upstream errors are retried; quota/rate-limit/balance/outage failures fail over transparently to another registered provider or model (auto-discovered, or listed in fallbackModels) without losing the current turn. Also compiles malformed third-party tool schemas to JSON Schema, fixes legacy image request budgets (maxImageBytes), supplies a fallback contextWindow for models that declare none so model-switch compaction succeeds, and extends native step retries. State and diagnostics live in DSH_HOME/turn-guard/status.json; call the turn_guard_status tool to inspect routing health."
+  }
+}

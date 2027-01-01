@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "回合守护（跨模型自动续命）",
+    "description": "避免“本轮运行失败”：上游临时错误自动退避重试；遇到额度/限流/余额不足/服务不可用，自动无缝切到另一个可用的 provider/模型继续同一个回合（自动发现，或用 fallbackModels 指定顺序），不丢当前回合；成功切换后本会话后续步骤改用该模型。同时修复第三方工具 schema 不合规（memory_write 的 INVALID_REQUEST）、旧式图片请求参数（maxImageBytes 的 INVALID_ATTACHMENT_REF）、模型缺少 contextWindow 导致切换时压缩失败（MODEL_SWITCH_COMPACTION_FAILED），并在原生重试耗尽后继续兜底重试。状态写入 DSH_HOME/turn-guard/status.json，可用 turn_guard_status 工具查看。"
+  }
+}

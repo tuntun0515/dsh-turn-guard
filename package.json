@@ -1,0 +1,30 @@
+{
+  "name": "@local/dsh-turn-guard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Keeps a DSH turn alive: automatic retry and cross-model failover for quota/rate-limit/upstream failures, plus compatibility guards for malformed tool schemas, legacy image request targets, and missing context windows so switching models never ends a turn with an error.",
+  "icon": "./icon.svg",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
